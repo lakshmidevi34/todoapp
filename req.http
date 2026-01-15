@@ -1,0 +1,102 @@
+### User registration 1
+POST http://localhost:8000/user-api/users
+Content-Type: application/json
+
+{
+    "name":"test1",
+    "email":"test1@gmail.com",
+    "password":"test123",
+    "todos":[]
+}
+### User registration 2
+POST http://localhost:8000/user-api/user
+Content-Type: application/json
+
+{
+    "name":"test2",
+    "email":"test2@gmail.com",
+    "password":"test2",
+    "todos":[]
+}
+### User login 1
+POST http://localhost:8000/user-api/login
+Content-Type: application/json
+
+{
+    "email":"test1@gmail.com",
+    "password":"test1"   
+}
+### User login 2
+POST http://localhost:8000/user-api/login
+Content-Type: application/json
+
+{
+    "email":"test2@gmail.com",
+    "password":"test2"   
+}
+
+### Add task 1
+PUT http://localhost:8000/user-api/todo/6931426fba8342f722eef5d7
+Content-Type: application/json
+
+{
+    "taskName":"sleeping",
+    "description":"I sleep early on this day"   
+}
+###Add task 2
+PUT http://localhost:8000/user-api/todo/69315e0419f73d679813c8eb
+Content-Type: application/json
+
+{
+    "taskName":"sleeping",
+    "description":"I sleep early on this day"   
+}
+
+
+
+
+### Edit task
+PUT http://localhost:8000/user-api/edit-todo/userid/69315e0419f73d679813c8eb/taskid/69315fa24075e602420f29cd
+Content-Type: application/json
+
+{
+    "taskName":"sleeping again",
+    "description":"I sleep early on this day",
+    "status":"pending"   
+}
+###Edit task 2
+PUT http://localhost:8000/user-api/edit-todo/userid/6931426fba8342f722eef5d7/taskid/693158a67a47fdf3a26614db
+Content-Type: application/json
+
+{
+    "taskName":"sleeping",
+    "description":"I sleep early",
+    "status":"pending"   
+}
+###Edit task 3
+PUT http://localhost:8000/user-api/edit-todo/userid/6931426fba8342f722eef5d7/taskid/693158a97a47fdf3a26614df
+Content-Type: application/json
+
+{
+    "taskName":"not sleeping",
+    "description":"I sleep early",
+    "status":"pending"   
+}
+### Set task completed
+PUT http://localhost:8000/user-api/edit-status/userid/6931426fba8342f722eef5d7/taskid/693158a97a47fdf3a26614df
+
+
+### Delete task
+PUT http://localhost:8000/user-api/delete-todo/userid/6931426fba8342f722eef5d7/taskid/693158a97a47fdf3a26614df
+Content-Type: application/json
+
+{
+   
+}
+###delete task
+PUT http://localhost:8000/user-api/delete-todo/userid/69315e0419f73d679813c8eb/taskid/69315fa24075e602420f29cd
+Content-Type: application/json
+
+{
+   
+}
