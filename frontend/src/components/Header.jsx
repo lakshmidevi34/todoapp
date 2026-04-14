@@ -16,7 +16,7 @@ function Header() {
   }
 
   return (
-    <nav className='bg-light'>
+    <nav className='bg-transparent'>
       <ul className="nav justify-content-end">
 
         {loginStatus === false ? (

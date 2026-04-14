@@ -101,7 +101,7 @@ import { BiSolidCalendarEdit } from "react-icons/bi";function TaskList() {
 
           {/*  DELETE BUTTON FIXED POSITION */}
           <button
-            className="btn-close d-flex"
+            className="btn-close btn-close-white d-flex"
             onClick={() => deleteTask(todoObj._id)}
           ></button>
 
@@ -122,7 +122,7 @@ import { BiSolidCalendarEdit } from "react-icons/bi";function TaskList() {
           {/*  EDIT BUTTON */}
           <div className="text-start">
             {todoObj.status !== "completed" && (
-              <button className="btn btn-lg" onClick={() => openModal(todoObj)}>
+              <button className="btn btn-light btn" onClick={() => openModal(todoObj)}>
                 <BiSolidCalendarEdit />
               </button>
             )}
@@ -132,7 +132,7 @@ import { BiSolidCalendarEdit } from "react-icons/bi";function TaskList() {
           <div className='text-end'>
             {todoObj.status !== "completed" && (
               <button
-                className="btn btn-outline-secondary btn-sm"
+                className="btn btn-secondary btn-sm"
                 onClick={() => setTaskCompleted(todoObj._id)}
               >
                 Mark as Completed

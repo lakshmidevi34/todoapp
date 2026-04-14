@@ -40,21 +40,25 @@ function Register() {
   };
 
   return (
-    <div className="container vh-100 d-flex justify-content-center align-items-center">
+  <div className="container vh-100 d-flex justify-content-center align-items-center">
 
-      <div style={{ width: "100%", maxWidth: "450px" }}>
+    <div
+      className="row shadow rounded overflow-hidden"
+      style={{ maxWidth: "850px", width: "100%" }}
+    >
 
-        <h1 className="text-center text-primary mb-4"><FaUserTie />User Registration</h1>
+      {/* LEFT SIDE - FORM */}
+      <div className="col-md-7 p-4 d-flex flex-column justify-content-center">
 
-        {/* ✅ Registration error message */}
+        <h1 className="text-center text-primary mb-4">
+          <FaUserTie /> User Registration
+        </h1>
+
         {registerErr.length !== 0 &&
           <p className="fs-5 text-warning text-center">{registerErr}</p>
         }
 
-        <form
-          className="border p-4 shadow rounded bg-white"
-          onSubmit={handleSubmit(onFormSubmit)}
-        >
+        <form onSubmit={handleSubmit(onFormSubmit)}>
 
           {/* NAME */}
           <div className="mb-3">
@@ -105,12 +109,31 @@ function Register() {
           </div>
 
           <button className="btn btn-primary w-100">Register</button>
-          <p className='text-center mt-2'>Login if registered before</p>
-          <NavLink className="nav-link text-center text-primary" to="/login">Login?</NavLink>
+
+          <p className='text-center mt-2'>
+            Login if registered before
+          </p>
+
+          <NavLink className="nav-link text-center text-primary" to="/login">
+            Login?
+          </NavLink>
+
         </form>
       </div>
+
+      {/* RIGHT SIDE - IMAGE */}
+      <div className="col-md-5 p-0 d-none d-md-block">
+        <img
+          src="https://i.pinimg.com/736x/6c/e3/6f/6ce36fade242f2da7ceee16147437fe8.jpg"
+          alt="register"
+          className="img-fluid h-100 w-100"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+
     </div>
-  )
+  </div>
+);
 }
 
 export default Register;

@@ -1,0 +1,4 @@
+username:todoapp
+password:todoapp1234
+
+SRV connection string: mongodb+srv://todoapp:<db_password>@todo-app.jkumvqs.mongodb.net/?appName=todo-app

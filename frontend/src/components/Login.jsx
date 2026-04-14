@@ -28,23 +28,33 @@ useEffect(()=>{
   }
 })
   return (
-    <div className="container vh-100 d-flex justify-content-center align-items-center">
+  <div className="container vh-100 d-flex justify-content-center align-items-center">
+    
+    <div className="row shadow rounded overflow-hidden" style={{ maxWidth: "800px", width: "100%" }}>
+      
+      {/* LEFT IMAGE (SMALLER) */}
+      <div className="col-md-5 p-0 d-none d-md-block">
+        <img
+          src="https://i.pinimg.com/1200x/16/e6/0d/16e60d520691a9a711ee0896c90c30d4.jpg"
+          alt="login"
+          className="img-fluid h-100 w-100"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
 
-      <div style={{ width: "100%", maxWidth: "420px" }}>
-        
-        <h1 className="text-center text-success mb-4"><CiUser />User Login</h1>
+      {/* RIGHT FORM */}
+      <div className="col-md-7 p-4 d-flex flex-column justify-content-center">
 
-        {/* ✅ display backend login error */}
+        <h1 className="text-center text-success mb-4">
+          <CiUser /> User Login
+        </h1>
+
         {loginErrMessage.length !== 0 &&
           <p className="text-danger text-center fs-5">{loginErrMessage}</p>
         }
 
-        <form
-          className="border p-4 rounded shadow bg-white"
-          onSubmit={handleSubmit(onLoginFormSubmit)}
-        >
+        <form onSubmit={handleSubmit(onLoginFormSubmit)}>
 
-          {/* EMAIL */}
           <div className="mb-3">
             <input
               type="email"
@@ -52,11 +62,9 @@ useEffect(()=>{
               className="form-control"
               placeholder="Email"
             />
-            {errors.email?.type === "required" &&
-              <p className="text-danger">Email is required</p>}
+            {errors.email && <p className="text-danger">Email is required</p>}
           </div>
 
-          {/* PASSWORD */}
           <div className="mb-3">
             <input
               type="password"
@@ -64,17 +72,25 @@ useEffect(()=>{
               className="form-control"
               placeholder="Password"
             />
-            {errors.password?.type === "required" &&
-              <p className="text-danger">Password is required</p>}
+            {errors.password && <p className="text-danger">Password is required</p>}
           </div>
 
           <button className="btn btn-success w-100">Login</button>
-          <p className='text-center mt-2'>Register if you don't have login</p>
-          <NavLink className="nav-link text-center text-primary" to="/register">Register?</NavLink>
+
+          <p className='text-center mt-2'>
+            Register if you don't have login
+          </p>
+
+          <NavLink className="nav-link text-center text-primary" to="/register">
+            Register?
+          </NavLink>
+
         </form>
       </div>
+
     </div>
-  )
+  </div>
+);
 }
 
 export default Login;
